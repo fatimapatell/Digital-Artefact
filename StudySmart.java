@@ -69,7 +69,8 @@ public class StudySmart // Creating main class
             for (int i=0; i < orderedTasks.size(); i++) // For each task in the list of ordered tasks
             {
                 System.out.println("\nTask " + (i + 1) + ":"); // Numbering tasks starting at 1, not 0, for user readability
-                System.out.println(orderedTasks.get(i)); // Printing the task at the current index of the ordered tasks list
+                System.out.println(orderedTasks.get(i));
+                //displayPriorityDescription(getPriority(orderedTasks.get(i))); // Displaying the description of the priority level for each task
             }
         }
         else // If the user is not ready to get started...
@@ -103,6 +104,7 @@ public class StudySmart // Creating main class
         double timeTaken = myScanner.nextDouble();
         long daysUntilDeadline = ChronoUnit.DAYS.between(today, deadline);// Calculating he amount of days until deadline by using the ChronoUnit.DAYS.between() method to find the difference between today and the deadline
         String priority = calculatePriority(daysUntilDeadline, timeTaken); // Calls priority calculation method
+        displayPriorityDescription(priority); // Calls priority description method to display the description of the priority level
         myScanner.nextLine();
 
 String entry = "\nSubject: " + subject
@@ -135,6 +137,25 @@ public static String calculatePriority(long daysUntilDeadline, double timeTaken)
     else // If neither condition is met, the task is low priority
     {
         return "Low";
+    }
+}
+
+public static void displayPriorityDescription(String priority)
+{
+    switch (priority) // Switch statement to display the description of the priority level
+    {
+        case "High":
+            System.out.println("This task is urgent! Please complete it as soon as possible!");
+            break;
+        case "Medium":
+            System.out.println("This task is moderately urgent, make sure to complete it soon.");
+            break;
+        case "Low":
+            System.out.println("This task is not as urgent, but don't forget about it!");
+            break;
+        default:
+            System.out.println("Invalid priority level.");
+            break;
     }
 }
    //myScanner.close(); 
