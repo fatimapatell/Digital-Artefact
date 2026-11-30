@@ -8,7 +8,7 @@ public class StudySmart // Creating main class
 {
     public static void main(String[] args) // Main method declaration
     {
-        ArrayList<String> tasks = new ArrayList<>(); // Creating an empty list called tasks that i can store multiple string values in
+        ArrayList<RevisionTask> tasks = new ArrayList<>(); // Creating an empty list called tasks that i can store multiple RevisionTask() objects in
         System.out.println("Welcome to Study Smart! Ready to get started? (y/n) ");
         Scanner myScanner = new Scanner(System.in); // Creating object called myScanner to read user input from the keyboard
         String start = myScanner.nextLine(); // Storing user input y/n into variable
@@ -25,12 +25,12 @@ public class StudySmart // Creating main class
 
             for (int i = 0; i < num; i++) // Loops based on how many tasks the user has, incrementing by 1 each loop
             {
-                String entry = createEntry(myScanner, today); /* Passing scanner and today's date as parameters to createEntry() so the method can read user input 
+                RevisionTask entry = createEntry(myScanner, today); /* Passing scanner and today's date as parameters to createEntry() so the method can read user input 
     and storing the string returned by the method in the variable 'entry'*/
                 tasks.add(entry); //Adding the new revision task entry to the list 'tasks' for storage
             }
 
-            ArrayList<String> orderedTasks=new ArrayList<>(); // Creating a new list to store the ordered tasks
+            ArrayList<RevisionTask> orderedTasks=new ArrayList<>(); // Creating a new list to store the ordered tasks
             String[] priorityLevels = {"High", "Medium", "Low"}; // Creating an array to store the priority levels
 
             System.out.println("The avaialable priority levels are: ");
@@ -40,25 +40,25 @@ public class StudySmart // Creating main class
             }
             
             //High priority tasks:
-            for (String task: tasks) // For each task in the list of tasks
+            for (RevisionTask task: tasks) // For each task in the list of tasks
             {
-                if (task.contains("Priority: High")) //If the task is high priority
+                if (task.getPriority().equals("High")) //If the task is high priority
                 {
                     orderedTasks.add(task);
                 }
             }
 
-            for (String task: tasks) // For each task in the list of tasks
+            for (RevisionTask task: tasks) // For each task in the list of tasks
             {
-                if (task.contains("Priority: Medium")) //If the task is medium priority
+                if (task.getPriority().equals("Medium")) //If the task is medium priority
                 {
                     orderedTasks.add(task);
                 }
             }
 
-            for (String task: tasks) // For each task in the list of tasks
+            for (RevisionTask task: tasks) // For each task in the list of tasks
             {
-                if (task.contains("Priority: Low")) //If the task is low priority
+                if (task.getPriority().equals("Low")) //If the task is low priority
                 {
                     orderedTasks.add(task);
                 }
@@ -68,9 +68,13 @@ public class StudySmart // Creating main class
 
             for (int i=0; i < orderedTasks.size(); i++) // For each task in the list of ordered tasks
             {
-                System.out.println("\nTask " + (i + 1) + ":"); // Numbering tasks starting at 1, not 0, for user readability
-                System.out.println(orderedTasks.get(i));
-                //displayPriorityDescription(getPriority(orderedTasks.get(i))); // Displaying the description of the priority level for each task
+                RevisionTask currentTask = orderedTasks.get(i);//Get the current task from the ordered task list
+                System.out.println("\nTask " + (i + 1) + ":");//Numbering tasks starting at 1, not 0, for user readability
+                System.out.println("Subject: " + currentTask.getSubject());//Prints the subject of the current task
+                System.out.println("Task: " + currentTask.getTask());// Prints the task description of the task
+                System.out.println("Deadline: " + currentTask.getDeadline());//Prints the deadline of the task
+                System.out.println("Time needed: " + currentTask.getTimeTaken() + " hours");//Prints the time taken of the task
+                System.out.println("Priority: " + currentTask.getPriority()); // Prints the priority of the task
             }
         }
         else // If the user is not ready to get started...
@@ -86,7 +90,7 @@ public class StudySmart // Creating main class
 
     }
 
-    public static String createEntry(Scanner myScanner, LocalDate today)
+    public static RevisionTask createEntry(Scanner myScanner, LocalDate today)
     { 
     /*Declaring createEntry() method, declaring myScanner inside 
     createEntry() method so it can be used inside the method*/
@@ -107,12 +111,7 @@ public class StudySmart // Creating main class
         displayPriorityDescription(priority); // Calls priority description method to display the description of the priority level
         myScanner.nextLine();
 
-String entry = "\nSubject: " + subject
-    + "\nRevision Task: " + task
-    + "\nDeadline: " + deadlineInput
-    + "\nLength: " + timeTaken + " hours"
-    + "\nPriority: " + priority
-    + "\n"; // Creating an entry to be stored in the list, with information on separate lines for enhanced readability 
+        RevisionTask entry = new RevisionTask(subject, task, deadline, timeTaken, priority); // Creating a new RevisionTask object with the values that the user input - object instantiation
 
         return entry; // Return the formatted task entry to the calling method
 
