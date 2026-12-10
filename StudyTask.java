@@ -1,6 +1,11 @@
 import java.time.LocalDate;
 
-//a parent class to RevisionTask() 
+/*a parent class to RevisionTask(). It stores the attributes that are 
+common between the two classes. I created this parent class to avoid 
+reprition of the same attributes and getter methods in different task
+subclasses. This makes the program easier to maintain and allows additonal
+types of study tasks to be introducted in the future.*/
+
 public class StudyTask 
 {
     // The shared attributes between StudyTask and RevisionTask are declared here for inheritance by RevisionTask
