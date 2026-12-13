@@ -6,14 +6,14 @@ The application allows users to input their revision tasks, including the subjec
 
 ## Features
 
-1) **Task Management:** Add revision tasks for different subjects.
-2) **Deadline Tracking:** Enter deadlines for individual tasks.
-3) **Time Estimation:** Record how long each revision task is expected to take.
-4) **Automatic Priority Calculation:** Tasks are automatically assigned a High, Medium or Low priority.
-5) **Prioritised Task List:** Displays tasks in order of priority to help students manage their workload.
-6) **Input Validation:** Handles invalid dates, empty inputs and incorrect numerical values to improve the user experience.
+1) Task Management: Add revision tasks for different subjects.
+2) Deadline Tracking: Enter deadlines for individual tasks.
+3) Time Estimation: Record how long each revision task is expected to take.
+4) Automatic Priority Calculation: Tasks are automatically assigned a High, Medium or Low priority.
+5) Prioritised Task List: Displays tasks in order of priority to help students manage their workload.
+6) Input Validation: Handles invalid dates, empty inputs and incorrect numerical values to improve the user experience.
 
-## Priority System
+## Priority system
 
 StudySmart calculates task priorities using two factors: the deadline and the estimated time required to complete the task.
 
@@ -23,20 +23,20 @@ Low:  Deadline is more than 7 days away AND task takes less than 2 hours
 
 This allows students to identify urgent tasks and plan their revision more effectively.
 
-## Technologies Used
+## Technologies used
 
-1) **Java:** Main programming language used to develop the application.
-2) **Maven:** Project and dependency management.
-3) **JUnit 5:** Unit testing to check the accuracy of the priority calculation.
+1) Java: Main programming language used to develop the application.
+2) Maven: Project and dependency management.
+3) JUnit 5: Unit testing to check the accuracy of the priority calculation.
 
-## Object-Oriented Programming
+## Object-Oriented programming
 
 The project uses object-oriented programming principles to organise and manage revision tasks.
 
-1) **Classes and Objects:** Each revision task is represented as an individual object.
-2) **Inheritance:** `RevisionTask` inherits common attributes and methods from the parent class `StudyTask`.
-3) **Encapsulation:** Private attributes and getter methods are used to manage access to task information.
-4) **Methods:** Reusable methods are used to handle task creation, priority calculation and displaying priority descriptions.
+1) Classes and Objects: Each revision task is represented as an individual object.
+2) Inheritance: RevisionTask inherits common attributes and methods from the parent class `StudyTask`.
+3) Encapsulation: Private attributes and getter methods are used to manage access to task information.
+4) Methods: Reusable methods are used to handle task creation, priority calculation and displaying priority descriptions.
 
 ## Testing
 
@@ -44,14 +44,14 @@ JUnit 5 is used to test the priority calculation method.
 
 The tests cover:
 - High, Medium and Low priority outcomes.
-- Deadline-based priority calculations.
-- Time-based priority calculations.
+- Deadline based priority calculations.
+- Time based priority calculations.
 - Boundary conditions, including deadlines of exactly 2 and 7 days.
-- Values just below the 2-hour and 3-hour thresholds.
+- Values just below the 2 hour and 3 hour thresholds.
 
 I also did manual testing, information about this is stored in the Excel document "Testing doc".
 
-## Installation and Setup
+## Installation and setup
 
 ### Prerequisites
 
@@ -59,7 +59,7 @@ I also did manual testing, information about this is stored in the Excel documen
 - Apache Maven.
 - An IDE such as IntelliJ IDEA or Eclipse (optional).
 
-### Running the Project
+### Running the project
 
 1. Clone the repository:
 
@@ -83,7 +83,7 @@ I also did manual testing, information about this is stored in the Excel documen
 
    Alternatively, run the `StudySmart.java` main class directly from your IDE.
 
-## Future Improvements
+## Future improvements
 
 Potential features I would like to explore developing further include:
 
@@ -93,11 +93,11 @@ Potential features I would like to explore developing further include:
 - Introducing additional task categories and filtering options.
 - Developing a revision timetable based on task priorities and deadlines.
 
-## What I Learned
+## What I learned
 
 Through developing StudySmart, I gained experience in:
 
-- Applying Java programming concepts to solve a real-world problem.
+- Applying Java programming concepts to solve a real world problem.
 - Using object-oriented programming, particularly inheritance and encapsulation.
 - Working with ArrayLists to store and organise objects.
 - Using Java's date and time API to calculate deadlines.
@@ -108,5 +108,3 @@ Through developing StudySmart, I gained experience in:
 This project helped me develop my problem-solving skills and improve my understanding of how software can be designed to meet the needs of users.
 
 
-
-*StudySmart – Making revision more organised, manageable and effective.*
