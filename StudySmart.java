@@ -2,10 +2,10 @@
 import java.time.LocalDate; // Stores dates
 import java.time.format.DateTimeFormatter; // Converts dates entered as strings into dates that java understands
 import java.time.format.DateTimeParseException; // Handles invalid date inputs
-import java.time.format.ResolverStyle;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.time.format.ResolverStyle;// Ensures that the date entered is valid (e.g. 31/02/2023 is invalid)
+import java.time.temporal.ChronoUnit; // Calculates the difference between two dates
+import java.util.ArrayList; // Creates a list to store multiple RevisionTask() objects
+import java.util.Scanner; // Reads user input from the keyboard
 
 public class StudySmart // Creating main class
 {
